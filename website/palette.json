@@ -1,0 +1,22 @@
+{
+ "pairs": [
+  {"name": "light body text", "fg": "#22292a", "bg": "#f3f4f1", "kind": "text"},
+  {"name": "light muted text", "fg": "#4c5656", "bg": "#f3f4f1", "kind": "text"},
+  {"name": "light accent text", "fg": "#1e717a", "bg": "#f3f4f1", "kind": "text"},
+  {"name": "light text on panel", "fg": "#22292a", "bg": "#e7eae6", "kind": "text"},
+  {"name": "light muted on panel", "fg": "#4c5656", "bg": "#e7eae6", "kind": "text"},
+  {"name": "light accent on panel", "fg": "#1e717a", "bg": "#e7eae6", "kind": "ui"},
+  {"name": "light rule line", "fg": "#7d8987", "bg": "#f3f4f1", "kind": "ui"},
+  {"name": "light PCEN ring", "fg": "#4c5656", "bg": "#f3f4f1", "kind": "ui"},
+  {"name": "light button text", "fg": "#ffffff", "bg": "#1e717a", "kind": "text"},
+  {"name": "dark body text", "fg": "#e3e8e6", "bg": "#151b1c", "kind": "text"},
+  {"name": "dark muted text", "fg": "#a8b3b1", "bg": "#151b1c", "kind": "text"},
+  {"name": "dark accent text", "fg": "#72c3cb", "bg": "#151b1c", "kind": "text"},
+  {"name": "dark text on panel", "fg": "#e3e8e6", "bg": "#1f2728", "kind": "text"},
+  {"name": "dark muted on panel", "fg": "#a8b3b1", "bg": "#1f2728", "kind": "text"},
+  {"name": "dark accent on panel", "fg": "#72c3cb", "bg": "#1f2728", "kind": "ui"},
+  {"name": "dark rule line", "fg": "#6c7978", "bg": "#151b1c", "kind": "ui"},
+  {"name": "dark PCEN ring", "fg": "#a8b3b1", "bg": "#151b1c", "kind": "ui"},
+  {"name": "dark button text", "fg": "#0f1415", "bg": "#72c3cb", "kind": "text"}
+ ]
+}

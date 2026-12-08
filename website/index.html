@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does PCEN help on background urban sounds? A study of the UrbanSound8K paper</title>
+  <meta name="description" content="A reimplementation of the UrbanSound8K baseline and a preregistered test of PCEN on background slices, with the measured result and a checked export.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of Salamon, Jacoby and Bello, "A Dataset and Taxonomy for Urban Sound Research"</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results file (data.json) could not be loaded or did not have the expected shape, so no numbers are shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="q">
+        <div class="lede">
+          <h1 id="q">Does PCEN raise accuracy on background city sounds?</h1>
+          <p class="sub">The paper found that its classifiers did worse on sounds the annotators heard as background. We swapped one step of its front end, log compression, for per-channel energy normalization (PCEN) and measured background accuracy again.</p>
+          <h2 class="h-setting">Primary result: SVM on background slices</h2>
+          <p class="finding" data-claim="C1"></p>
+          <p class="verdict">Preregistered decision: <strong id="verdict"></strong>. <span data-claim="C4"></span></p>
+          <h2 class="h-setting">Control: log-mel front end, SVM, both salience groups</h2>
+          <p data-claim="C5"></p>
+        </div>
+
+        <section class="bench" aria-labelledby="bench-h">
+          <h2 id="bench-h">Pick a measured condition</h2>
+          <p class="hint">Each row is one condition from the sealed run. The filled dot is the log-mel front end, the ring is PCEN, and the bar between them is the change.</p>
+          <div class="legend" aria-hidden="true">
+            <span><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="5" class="dot-log"/></svg> log-mel</span>
+            <span><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="4.5" class="dot-pcen"/></svg> PCEN</span>
+          </div>
+          <fieldset class="meter">
+            <legend>Condition, accuracy in percent (log-mel to PCEN)</legend>
+            <div id="rows" class="rows"></div>
+          </fieldset>
+          <div class="playrow">
+            <button id="play" type="button">Step through all conditions</button>
+            <button id="pause" type="button" hidden>Pause</button>
+            <span id="playstate" class="muted" aria-live="polite">stopped</span>
+          </div>
+          <div class="evidence" aria-live="polite">
+            <h3 id="ev-title"></h3>
+            <p class="muted" id="ev-setting"></p>
+            <dl class="pair-list" id="ev-list"></dl>
+            <p class="claimtext" id="ev-claims"></p>
+          </div>
+          <div class="compare">
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+            <dl class="pair-list" id="cmp-list"></dl>
+          </div>
+          <button id="export" type="button" class="primary">Export this comparison (JSON)</button>
+          <p class="muted small">The file carries the data hash and claim ids. <code>tools/check_export.py</code> in the study repository checks it against the published data.</p>
+        </section>
+      </section>
+
+      <section class="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper</h2>
+        <h3>What it set out to do</h3>
+        <p>Salamon, Jacoby and Bello built a taxonomy of urban sounds and a labelled dataset of short slices cut from field recordings uploaded to Freesound, and gave baseline accuracies so that later work had a common reference. Each slice also carries a salience label: did the annotator hear the sound in the foreground or the background?</p>
+        <h3>Its method in plain terms</h3>
+        <p>Each slice becomes a fixed-length vector: MFCCs from a log-compressed Mel spectrogram, summarized over time by statistics such as mean and variance. Standard classifiers (an RBF SVM, a random forest and others) are trained and scored with the dataset's predefined folds, so that slices from one recording are not split between training and test.</p>
+        <h3>What the paper reported (read off its figures)</h3>
+        <p data-claim="C9"></p>
+        <h3>What we reproduced and how close we came</h3>
+        <p>We reimplemented the feature pipeline and classifiers, since the authors released no code. Our log-mel control is the paper's front end.</p>
+        <ul>
+          <li>Mean fold accuracy of our log-mel SVM: <span data-case="svm-folds" data-field="log_pct"></span>%, a few points under the paper's range, with about half the paper's training data per fold.</li>
+          <li data-claim="C5"></li>
+        </ul>
+      </section>
+
+      <section class="ours" aria-labelledby="ours-h">
+        <h2 id="ours-h">Our study: PCEN in place of log compression</h2>
+        <p>PCEN divides each Mel band by a slow running average of that band, which should suppress a steady noise floor. If background slices lose accuracy because their target sound sits under that floor, PCEN should help them most. The test, cohort and decision rule were sealed before the run.</p>
+        <h3>Cohort</h3>
+        <p data-claim="C3"></p>
+        <h3>SVM on background slices (primary)</h3>
+        <p data-claim="C1"></p>
+        <p data-claim="C2"></p>
+        <h3>SVM on foreground slices (mechanism check)</h3>
+        <p data-claim="C6"></p>
+        <h3>Random forest on background slices (secondary)</h3>
+        <p data-claim="C7"></p>
+        <h3>Mean fold accuracy, both models, log-mel against PCEN</h3>
+        <p data-claim="C8"></p>
+        <h3>What the difference means</h3>
+        <p>The paper used log compression; this study tested one other setup, PCEN with library defaults feeding the same MFCC statistics. In that setup both salience groups lost accuracy by similar amounts. It does not show that PCEN in general hurts urban sound classification, and tuned PCEN was not tried.</p>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>Application: what the condition picker does</summary>
+          <p>It reads the saved, validated results (data.json). Picking a row shows that condition's accuracies, slice count and interval, and the claims that state them. The compare menu sets a second condition beside it. The export writes both, with the data hash and claim ids, so the checker can tie the file back to the published numbers. Your last choice is kept in this browser if storage is allowed.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <ul>
+            <li>Features: Mel spectrogram, then log compression (control) or PCEN at librosa defaults (treatment), then DCT and summary statistics. Same window, bands, classifier, folds and seed in both arms.</li>
+            <li>PCEN output went through a DCT and statistics designed for log energies. That pairing may cause the loss, and the run cannot separate PCEN's gain control from its root compression.</li>
+            <li>The salience labels are annotators' judgments, as the paper notes.</li>
+            <li>Paper numbers come from its figures, read approximately.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Checks on the run</summary>
+          <ul>
+            <li data-claim="C10"></li>
+            <li data-claim="C11"></li>
+            <li data-claim="C12"></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Not run</summary>
+          <p data-claim="C13"></p>
+        </details>
+        <details>
+          <summary>Evidence labels for every claim</summary>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: J. Salamon, C. Jacoby, J. P. Bello, "A Dataset and Taxonomy for Urban Sound Research", ACM Multimedia. <a href="https://doi.org/10.1145/2647868.2655045">DOI page</a>.</li>
+            <li>Data: UrbanSound8K (<a href="https://zenodo.org/records/1203745">Zenodo record</a>), read through the <a href="https://huggingface.co/datasets/danavery/urbansound8K">Hugging Face mirror</a>; Creative Commons Attribution-NonCommercial license.</li>
+            <li>Software: librosa (ISC license) and scikit-learn (BSD 3-clause license).</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer id="foot" hidden>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A Dataset and Taxonomy for Urban Sound Research"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+ "paper": {
+  "title": "A Dataset and Taxonomy for Urban Sound Research",
+  "version": "ACM MM 2014, DOI 10.1145/2647868.2655045 (archived author PDF)",
+  "url": "https://web.archive.org/web/2020id_/https://www.justinsalamon.com/uploads/4/3/9/4/4394963/salamon_urbansound_acmmm14.pdf",
+  "pdf_sha256": "7a3cf6207c5d1cf10987f6a13f473468bff7cf99e7b96fe96fc893d92f3c0cc0"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Urban Sound Taxonomy",
+  "3 The UrbanSound Dataset",
+  "4.1 Feature extraction",
+  "4.2 Experimental setup",
+  "4.3 Results",
+  "5 Summary"
+ ],
+ "pages_total": 4,
+ "pages_read": 4,
+ "pages_skimmed": 0,
+ "figures_total": 4,
+ "figures_inspected": [
+  "Figure 1 (taxonomy, viewed at low resolution only)",
+  "Figure 2 (as image)",
+  "Figure 3 (as image, 300 dpi crop)",
+  "Figure 4 (as image)"
+ ],
+ "code": {
+  "repo": "none released for this paper; reimplementation with librosa and scikit-learn planned",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "References",
+   "reason": "not needed for the reproduced result"
+  }
+ ],
+ "open_questions": [
+  "The paper gives results only as figures; exact accuracies at 4 s are read from Figure 3a and Figure 4 and are approximate.",
+  "Weka correlation-based attribute selection (CfsSubsetEval) has no direct scikit-learn equivalent; the reimplementation must state what it uses instead.",
+  "Whether Figure 4 used the 10-fold CV predictions pooled per salience group is not stated."
+ ]
+}

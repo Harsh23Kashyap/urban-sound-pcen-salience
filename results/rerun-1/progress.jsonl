@@ -1,0 +1,12 @@
+{"shard": 0, "bg": 133}
+{"shard": 1, "bg": 136}
+{"shard": 2, "bg": 182}
+{"shard": 3, "bg": 129}
+{"shard": 4, "bg": 209}
+{"shard": 5, "bg": 153}
+{"shard": 6, "bg": 178}
+{"shard": 7, "bg": 250}
+{"model": "svm_rbf", "frontend": "log", "mean_fold_accuracy": 0.6564302894611543, "fg_accuracy": 0.7034689793195463, "bg_accuracy": 0.5525547445255474}
+{"model": "svm_rbf", "frontend": "pcen", "mean_fold_accuracy": 0.5790275730092521, "fg_accuracy": 0.6344229486324217, "bg_accuracy": 0.4751824817518248}
+{"model": "random_forest", "frontend": "log", "mean_fold_accuracy": 0.7057890743298151, "fg_accuracy": 0.7888592394929953, "bg_accuracy": 0.535036496350365}
+{"model": "random_forest", "frontend": "pcen", "mean_fold_accuracy": 0.6262515284912822, "fg_accuracy": 0.7128085390260174, "bg_accuracy": 0.4554744525547445}

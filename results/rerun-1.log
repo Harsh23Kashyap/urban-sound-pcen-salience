@@ -1,0 +1,17 @@
+{
+ "endpoint": "SVM BG accuracy, PCEN minus log",
+ "diff": -0.07737226277372262,
+ "ci95": [
+  -0.15107415680758943,
+  -0.005331874883634396
+ ],
+ "mcnemar": {
+  "pcen_only": 145,
+  "log_only": 251,
+  "p": 1.1142169899862905e-07
+ },
+ "discordant": 396,
+ "verdict": "refuted",
+ "underpowered": false
+}
+exit 0

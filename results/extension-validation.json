@@ -1,0 +1,293 @@
+{
+ "validator": "validate/validate_extension.py",
+ "run_dir": "results/extension",
+ "inputs": {
+  "results/extension/results.json": "a5156fda982d6bf4819a9b5c3c70f656e1aed772f9f0c74b89ae0f00e86fe5e5",
+  "results/extension/progress.jsonl": "aa19d6101fb532a544cb79eb9fab7b99f40a976772cc95996cc32144c96ca8db",
+  "environment/shards.json": "be0b0521a991a82ab85d0a23e00cd121d9e1b61146394fb149b61750087f3e32",
+  "results/extension/features-log-train-00000.npz": "a153a40a91881535f6c3007bc7bceba18213a4588093af015954c89c2662337f",
+  "results/extension/features-log-train-00001.npz": "aaf01dc18eb42cbd9a3eedb5ebc7d0afe6aa2f86654bc2db808072879f2aa459",
+  "results/extension/features-log-train-00002.npz": "08772285050001d52d9fc2779461ba1f844a4e6b4311ccaa536cef1b075da50d",
+  "results/extension/features-log-train-00003.npz": "6ca0ebf721eacb4433c9e3d83b69261586965224e5d7cfb8fe42c2e9d1fde237",
+  "results/extension/features-log-train-00004.npz": "eb1cc0e8a3eb0b7eec4007168bcc5e47980d4a0b2346be3e6a7ed93ccd0a330a",
+  "results/extension/features-log-train-00005.npz": "c31d6fa031b46f75820ddc444f55add1910c4877078f7f3532fb0e27ab75fb31",
+  "results/extension/features-log-train-00006.npz": "1c938372a4f42a8cae0b58d24933ed9030a67c5c6780423e8956722e6d2b6eca",
+  "results/extension/features-log-train-00007.npz": "e1f0b9440bb62d0d8a03a83420d00d52ff64fba2ba4a18df2495e69711ee1f3a",
+  "results/extension/features-pcen-train-00000.npz": "0b904dc5dae389b5255ea77838850dfcd8219ea87e4698c43309727cf8c46863",
+  "results/extension/features-pcen-train-00001.npz": "4bb7429438b03ecc12caf5dc47742411c8c3798f0eb4c3ea6c47fbe10aacdf08",
+  "results/extension/features-pcen-train-00002.npz": "2bbe81a21fffaa0ea37c5fe419c1fa51ff56c77382ca3bc97fc60c2656e92f73",
+  "results/extension/features-pcen-train-00003.npz": "276000d6b4e0bf0a2f9c19b9e4e029de57a6cd63cc5ed4859df441b4dfb0bb59",
+  "results/extension/features-pcen-train-00004.npz": "1d3e15f655bc4584c65307b20f5ec097aec590c9ccc18a26e55f6ba69d0a805b",
+  "results/extension/features-pcen-train-00005.npz": "5bc354ce436708af7a98a7d463764bd26a94e4b2c111bb242b99502740865be6",
+  "results/extension/features-pcen-train-00006.npz": "4e319ace7c04eb9b9784559bef3fdb6229925f1267d2631c807cce04bd927512",
+  "results/extension/features-pcen-train-00007.npz": "3e7a9c41e0594ae0acf3a9aef89e50ddd6550eec9f8d879f3add637f3444aa1b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "arms share slice identity and order",
+   "ok": true,
+   "detail": "name, fsID, salience, fold, classID equal across log and pcen"
+  },
+  {
+   "name": "feature shape",
+   "ok": true,
+   "detail": "log (4368, 275), pcen (4368, 275); PROTOCOL.md says 275 dims"
+  },
+  {
+   "name": "features finite",
+   "ok": true,
+   "detail": "no NaN or inf"
+  },
+  {
+   "name": "slice names unique",
+   "ok": true,
+   "detail": "4368 slices"
+  },
+  {
+   "name": "log: filename fsID and classID match columns",
+   "ok": true,
+   "detail": "UrbanSound8K names are fsID-classID-occurrence-slice.wav"
+  },
+  {
+   "name": "pcen: filename fsID and classID match columns",
+   "ok": true,
+   "detail": "UrbanSound8K names are fsID-classID-occurrence-slice.wav"
+  },
+  {
+   "name": "salience in {1,2}, fold in 1..10, classID in 0..9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fold constant within each recording and class",
+   "ok": true,
+   "detail": "0 slices in a second fold"
+  },
+  {
+   "name": "all 10 folds present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count n_slices",
+   "ok": true,
+   "detail": "recomputed 4368, reported 4368"
+  },
+  {
+   "name": "count n_bg",
+   "ok": true,
+   "detail": "recomputed 1370, reported 1370"
+  },
+  {
+   "name": "count n_fg",
+   "ok": true,
+   "detail": "recomputed 2998, reported 2998"
+  },
+  {
+   "name": "count n_bg_recordings",
+   "ok": true,
+   "detail": "recomputed 169, reported 169"
+  },
+  {
+   "name": "cohort stop rule",
+   "ok": true,
+   "detail": "shards [0, 1, 2, 3, 4, 5, 6, 7], background per shard [133, 136, 182, 129, 209, 153, 178, 250], cumulative [133, 269, 451, 580, 789, 942, 1120, 1370]"
+  },
+  {
+   "name": "development shard excluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results.json shard list matches feature files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipts: exit 0 and parquet sha256 equal environment/shards.json",
+   "ok": true,
+   "detail": "16 receipts; problems: none"
+  },
+  {
+   "name": "svm_rbf/log mean_fold_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.656430, reported 0.6564302894611543"
+  },
+  {
+   "name": "svm_rbf/log fg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.703469, reported 0.7034689793195463"
+  },
+  {
+   "name": "svm_rbf/log bg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.552555, reported 0.5525547445255474"
+  },
+  {
+   "name": "svm_rbf/pcen mean_fold_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.579028, reported 0.5790275730092521"
+  },
+  {
+   "name": "svm_rbf/pcen fg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.634423, reported 0.6344229486324217"
+  },
+  {
+   "name": "svm_rbf/pcen bg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.475182, reported 0.4751824817518248"
+  },
+  {
+   "name": "random_forest/log mean_fold_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.705789, reported 0.7057890743298151"
+  },
+  {
+   "name": "random_forest/log fg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.788859, reported 0.7888592394929953"
+  },
+  {
+   "name": "random_forest/log bg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.535036, reported 0.535036496350365"
+  },
+  {
+   "name": "random_forest/pcen mean_fold_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.626252, reported 0.6262515284912822"
+  },
+  {
+   "name": "random_forest/pcen fg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.712809, reported 0.7128085390260174"
+  },
+  {
+   "name": "random_forest/pcen bg_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.455474, reported 0.4554744525547445"
+  },
+  {
+   "name": "primary diff",
+   "ok": true,
+   "detail": "recomputed -0.077372, reported -0.07737226277372262"
+  },
+  {
+   "name": "primary ci95 within 1 point",
+   "ok": true,
+   "detail": "recomputed [-0.1511, -0.0053], reported [-0.15107415680758943, -0.005331874883634396]"
+  },
+  {
+   "name": "mcnemar counts",
+   "ok": true,
+   "detail": "recomputed pcen_only 145, log_only 251"
+  },
+  {
+   "name": "mcnemar p",
+   "ok": true,
+   "detail": "recomputed 1.114e-07, reported 1.1142169899862905e-07"
+  },
+  {
+   "name": "verdict",
+   "ok": true,
+   "detail": "from recomputed interval refuted, from reported interval refuted, reported refuted"
+  },
+  {
+   "name": "underpowered flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism fg diff",
+   "ok": true,
+   "detail": "recomputed -0.069046"
+  },
+  {
+   "name": "mechanism fg ci95 within 1 point",
+   "ok": true,
+   "detail": "recomputed [-0.1276, -0.0097]"
+  },
+  {
+   "name": "mechanism passes flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rf bg diff",
+   "ok": true,
+   "detail": "recomputed -0.079562"
+  },
+  {
+   "name": "rf bg ci95 within 1 point",
+   "ok": true,
+   "detail": "recomputed [-0.1294, -0.0268]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder the pcen arm's slices",
+   "rejected": true
+  },
+  {
+   "name": "raise one reported score by one background slice",
+   "rejected": true
+  },
+  {
+   "name": "drop one background slice from both arms",
+   "rejected": true
+  },
+  {
+   "name": "flip one label in both arms",
+   "rejected": true
+  },
+  {
+   "name": "flip one salience label in the pcen arm",
+   "rejected": true
+  }
+ ],
+ "observations": [
+  "4 of 600 recordings span two folds (96 of 4368 slices), each split by class: {106905: [1, 8], 132016: [1, 4], 176638: [1, 4], 180937: [1, 9]}. The paper says all slices of one Freesound recording share a fold; the released folds do not for these. The protocol uses the released folds, so this is not gated."
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.07737226277372261,
+  "svm_rbf/log": {
+   "mean_fold_accuracy": 0.6564302894611543,
+   "fg_accuracy": 0.7034689793195463,
+   "bg_accuracy": 0.5525547445255474
+  },
+  "svm_rbf/pcen": {
+   "mean_fold_accuracy": 0.5790275730092521,
+   "fg_accuracy": 0.6344229486324217,
+   "bg_accuracy": 0.4751824817518248
+  },
+  "random_forest/log": {
+   "mean_fold_accuracy": 0.7057890743298151,
+   "fg_accuracy": 0.7888592394929953,
+   "bg_accuracy": 0.535036496350365
+  },
+  "random_forest/pcen": {
+   "mean_fold_accuracy": 0.6262515284912822,
+   "fg_accuracy": 0.7128085390260174,
+   "bg_accuracy": 0.4554744525547445
+  },
+  "primary": {
+   "diff": -0.07737226277372261,
+   "ci95": [
+    -0.15107415680758943,
+    -0.005331874883634396
+   ],
+   "pcen_only": 145,
+   "log_only": 251,
+   "p": 1.1142169899862972e-07,
+   "verdict": "refuted"
+  },
+  "fg_diff": -0.06904603068712467,
+  "rf_bg_diff": -0.07956204379562049
+ },
+ "tolerances": {
+  "accuracies_and_diffs": 1e-12,
+  "bootstrap_bounds": 0.01
+ }
+}

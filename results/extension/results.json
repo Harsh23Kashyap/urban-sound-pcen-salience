@@ -1,0 +1,70 @@
+{
+ "n_slices": 4368,
+ "n_bg": 1370,
+ "n_fg": 2998,
+ "n_bg_recordings": 169,
+ "shards": [
+  "train-00000-of-00016-e478d7cccca6a095.parquet",
+  "train-00001-of-00016-299138aa39afaa06.parquet",
+  "train-00002-of-00016-887e0748205b6fa9.parquet",
+  "train-00003-of-00016-691ee48aa53d9c1f.parquet",
+  "train-00004-of-00016-c0f37514d8e28a72.parquet",
+  "train-00005-of-00016-55ef1a0a51149c01.parquet",
+  "train-00006-of-00016-0ef363072505e6d5.parquet",
+  "train-00007-of-00016-dfac173beb21e5db.parquet"
+ ],
+ "models": {
+  "svm_rbf/log": {
+   "mean_fold_accuracy": 0.6564302894611543,
+   "fg_accuracy": 0.7034689793195463,
+   "bg_accuracy": 0.5525547445255474
+  },
+  "svm_rbf/pcen": {
+   "mean_fold_accuracy": 0.5790275730092521,
+   "fg_accuracy": 0.6344229486324217,
+   "bg_accuracy": 0.4751824817518248
+  },
+  "random_forest/log": {
+   "mean_fold_accuracy": 0.7057890743298151,
+   "fg_accuracy": 0.7888592394929953,
+   "bg_accuracy": 0.535036496350365
+  },
+  "random_forest/pcen": {
+   "mean_fold_accuracy": 0.6262515284912822,
+   "fg_accuracy": 0.7128085390260174,
+   "bg_accuracy": 0.4554744525547445
+  }
+ },
+ "primary": {
+  "endpoint": "SVM BG accuracy, PCEN minus log",
+  "diff": -0.07737226277372262,
+  "ci95": [
+   -0.15107415680758943,
+   -0.005331874883634396
+  ],
+  "mcnemar": {
+   "pcen_only": 145,
+   "log_only": 251,
+   "p": 1.1142169899862905e-07
+  },
+  "discordant": 396,
+  "verdict": "refuted",
+  "underpowered": false
+ },
+ "mechanism_check": {
+  "fg_diff": -0.06904603068712475,
+  "fg_ci95": [
+   -0.12763418449985275,
+   -0.009686804406298752
+  ],
+  "bg_minus_fg_gain": -0.00832623208659787,
+  "passes": false
+ },
+ "secondary_rf_bg": {
+  "diff": -0.07956204379562044,
+  "ci95": [
+   -0.12942735280362647,
+   -0.02675683770867258
+  ]
+ }
+}

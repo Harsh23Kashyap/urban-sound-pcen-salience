@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["urbansound-salience-prefs"],
+  "steps": [
+    {"name": "pick random forest background", "actions": [{"click": "label[data-case=rf-bg]"}], "expect": [{"text": ["#ev-title", "Random forest, background slices"]}, {"text": ["#ev-list", "1370"]}]},
+    {"name": "compare with SVM foreground", "actions": [{"select": ["#compare", "svm-fg"]}], "expect": [{"text": ["#cmp-list", "63.4"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "label[data-case=svm-bg]"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

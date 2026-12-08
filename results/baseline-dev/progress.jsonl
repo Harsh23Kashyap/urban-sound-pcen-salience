@@ -1,0 +1,5 @@
+{"classifier": "svm_rbf", "mean_fold_accuracy": 0.6039386909640874, "pooled_accuracy": 0.5604395604395604, "fg_accuracy": 0.6010230179028133, "bg_accuracy": 0.45806451612903226}
+{"classifier": "random_forest", "mean_fold_accuracy": 0.590762818852764, "pooled_accuracy": 0.5384615384615384, "fg_accuracy": 0.6163682864450127, "bg_accuracy": 0.3419354838709677}
+{"classifier": "knn5", "mean_fold_accuracy": 0.5393038338930107, "pooled_accuracy": 0.489010989010989, "fg_accuracy": 0.5447570332480819, "bg_accuracy": 0.34838709677419355}
+{"classifier": "decision_tree", "mean_fold_accuracy": 0.44344973250336644, "pooled_accuracy": 0.41208791208791207, "fg_accuracy": 0.4884910485933504, "bg_accuracy": 0.21935483870967742}
+{"classifier": "zero_r", "mean_fold_accuracy": 0.21807506678582383, "pooled_accuracy": 0.19047619047619047, "fg_accuracy": 0.18414322250639387, "bg_accuracy": 0.2064516129032258}

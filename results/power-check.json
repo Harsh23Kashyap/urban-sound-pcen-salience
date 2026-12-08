@@ -1,0 +1,32 @@
+{
+ "dev_bg_slices": 155,
+ "dev_bg_recordings": 35,
+ "proxy": "SVM vs random forest on dev BG slices, log-mel features (no PCEN run before the seal)",
+ "proxy_discordant_fraction": 0.16774193548387098,
+ "proxy_diff_svm_minus_rf": 0.11612903225806452,
+ "proxy_ci95": [
+  0.015037593984962405,
+  0.21303581914268926
+ ],
+ "se_iid": 0.032896900087695385,
+ "se_cluster_bootstrap": 0.05050975131574665,
+ "design_effect": 2.3574392440744294,
+ "planning_discordant_fraction": 0.25,
+ "effect_grid": {
+  "0.04": {
+   "n_bg_iid": 1225,
+   "n_bg_required": 2888
+  },
+  "0.05": {
+   "n_bg_iid": 783,
+   "n_bg_required": 1846
+  },
+  "0.06": {
+   "n_bg_iid": 543,
+   "n_bg_required": 1281
+  }
+ },
+ "chosen_effect": 0.06,
+ "n_bg_required": 1281,
+ "expected_se_at_required": 0.02144942695006168
+}
